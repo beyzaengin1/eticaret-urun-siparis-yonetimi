@@ -4,8 +4,6 @@ from models import Urun, Musteri, Siparis
 
 
 class Database:
-    """MongoDB veritabanı bağlantısını ve tüm CRUD işlemlerini yönetir."""
-
     def __init__(self, uri="mongodb://localhost:27017/", db_name="eticaret_db"):
         self.client = MongoClient(uri, serverSelectionTimeoutMS=3000)
         self.db = self.client[db_name]
@@ -16,7 +14,7 @@ class Database:
     def baglanti_test(self):
         self.client.admin.command("ping")
 
-    # ---------------- ÜRÜN CRUD ----------------
+    # --- ÜRÜN İŞLEMLERİ ---
     def urun_ekle(self, urun: Urun):
         return str(self.urunler.insert_one(urun.to_dict()).inserted_id)
 
@@ -42,7 +40,10 @@ class Database:
     def stok_dus(self, urun_id: str, adet: int):
         self.urunler.update_one({"_id": ObjectId(urun_id)}, {"$inc": {"stok": -int(adet)}})
 
-    # ---------------- MÜŞTERİ CRUD ----------------
+    def stok_artir(self, urun_id: str, adet: int):
+        self.urunler.update_one({"_id": ObjectId(urun_id)}, {"$inc": {"stok": int(adet)}})
+
+    # --- MÜŞTERİ İŞLEMLERİ ---
     def musteri_ekle(self, musteri: Musteri):
         return str(self.musteriler.insert_one(musteri.to_dict()).inserted_id)
 
@@ -62,9 +63,9 @@ class Database:
     def musteri_sil(self, musteri_id: str):
         self.musteriler.delete_one({"_id": ObjectId(musteri_id)})
 
-    # ---------------- SİPARİŞ CRUD ----------------
+    # --- SİPARİŞ İŞLEMLERİ ---
     def siparis_ekle(self, siparis: Siparis):
-        # Önce tüm ürünlerde yeterli stok var mı kontrol et
+        # Siparişi kaydetmeden önce her ürünün stoğu yeterli mi kontrol et
         for kalem in siparis.urunler:
             urun_doc = self.urun_getir_id(kalem["urun_id"])
             if not urun_doc or urun_doc["stok"] < kalem["adet"]:
@@ -72,7 +73,7 @@ class Database:
                 mevcut = urun_doc["stok"] if urun_doc else 0
                 raise ValueError(f"Yetersiz stok: '{ad}' için mevcut stok {mevcut}, istenen {kalem['adet']}.")
 
-        # Stokları düş ve siparişi kaydet
+        # Stokları düş ve siparişi veritabanına ekle
         for kalem in siparis.urunler:
             self.stok_dus(kalem["urun_id"], kalem["adet"])
 
@@ -90,12 +91,22 @@ class Database:
         return self.siparisler.find_one({"_id": ObjectId(siparis_id)})
 
     def siparis_durum_guncelle(self, siparis_id: str, yeni_durum: str):
+        siparis = self.siparis_getir_id(siparis_id)
+        stok_iade_edildi = False
+
+        # Daha önce iptal edilmemiş bir sipariş iptal edilirse stokları geri ekle
+        if siparis and siparis.get("durum") != "İptal Edildi" and yeni_durum == "İptal Edildi":
+            for kalem in siparis.get("urunler", []):
+                self.stok_artir(kalem["urun_id"], kalem["adet"])
+            stok_iade_edildi = True
+
         self.siparisler.update_one({"_id": ObjectId(siparis_id)}, {"$set": {"durum": yeni_durum}})
+        return stok_iade_edildi
 
     def siparis_sil(self, siparis_id: str):
         self.siparisler.delete_one({"_id": ObjectId(siparis_id)})
 
-    # ---------------- RAPORLAMA ----------------
+    # --- RAPORLAMA ---
     def rapor_ozeti_getir(self):
         tum_siparisler = list(self.siparisler.find({"durum": {"$ne": "İptal Edildi"}}))
         toplam_ciro = sum(s.get("toplam_tutar", 0) for s in tum_siparisler)

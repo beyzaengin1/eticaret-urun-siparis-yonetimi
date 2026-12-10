@@ -1,7 +1,6 @@
 import os
 import sys
 from PyQt5 import uic
-from PyQt5.QtCore import Qt
 from PyQt5.QtGui import QColor
 from PyQt5.QtWidgets import (
     QApplication,
@@ -22,16 +21,91 @@ from models import Musteri, Siparis, Urun
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 KATEGORILER = ["Elektronik", "Giyim", "Ev & Yaşam", "Kitap & Kırtasiye", "Kozmetik", "Spor", "Diğer"]
 
+STIL = """
+QMainWindow, QDialog {
+    background-color: #f4f6f9;
+    font-family: "Segoe UI";
+    font-size: 10pt;
+}
+QTabWidget::pane {
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    border-radius: 6px;
+}
+QTabBar::tab {
+    background: #e5e7eb;
+    color: #374151;
+    padding: 8px 16px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    margin-right: 2px;
+}
+QTabBar::tab:selected {
+    background: #2563eb;
+    color: white;
+    font-weight: bold;
+}
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 5px 8px;
+}
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus {
+    border: 1px solid #2563eb;
+}
+QPushButton {
+    background-color: #475569;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 6px 14px;
+    font-weight: bold;
+}
+QPushButton:hover {
+    background-color: #334155;
+}
+#btnUrunEkle, #btnMusteriEkle, #btnYeniSiparis, #btnDialogKaydet {
+    background-color: #2563eb;
+}
+#btnUrunEkle:hover, #btnMusteriEkle:hover, #btnYeniSiparis:hover, #btnDialogKaydet:hover {
+    background-color: #1d4ed8;
+}
+#btnUrunSil, #btnMusteriSil, #btnSiparisSil {
+    background-color: #dc2626;
+}
+#btnUrunSil:hover, #btnMusteriSil:hover, #btnSiparisSil:hover {
+    background-color: #b91c1c;
+}
+#btnFisExport {
+    background-color: #059669;
+}
+#btnFisExport:hover {
+    background-color: #047857;
+}
+QTableWidget {
+    background-color: #ffffff;
+    alternate-background-color: #f8fafc;
+    gridline-color: #e2e8f0;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+}
+QHeaderView::section {
+    background-color: #e2e8f0;
+    color: #1e293b;
+    padding: 6px;
+    border: none;
+    font-weight: bold;
+}
+"""
+
 
 class SiparisDialog(QDialog):
-    """Yeni sipariş oluşturma ekranı (ek dialog)."""
-
     def __init__(self, db: Database, parent=None):
         super().__init__(parent)
         uic.loadUi(os.path.join(BASE_DIR, "ui", "siparis_dialog.ui"), self)
         self.db = db
-        self.sepet = []  # [{"urun_id", "ad", "kategori", "adet", "birim_fiyat", "ara_toplam"}]
-        self.urunler_cache = []
+        self.sepet = []
 
         self._tablo_hazirla()
         self._verileri_yukle()
@@ -49,8 +123,7 @@ class SiparisDialog(QDialog):
             self.cmbDialogMusteri.addItem(f"{m['ad_soyad']} ({m['sehir']})", str(m["_id"]))
 
         self.cmbDialogUrun.clear()
-        self.urunler_cache = self.db.urunleri_getir()
-        for u in self.urunler_cache:
+        for u in self.db.urunleri_getir():
             etiket = f"{u['ad']} - {u['fiyat']:.2f} TL (Stok: {u['stok']})"
             self.cmbDialogUrun.addItem(etiket, str(u["_id"]))
 
@@ -72,7 +145,6 @@ class SiparisDialog(QDialog):
             QMessageBox.warning(self, "Hata", "Seçilen ürün bulunamadı.")
             return
 
-        # Sepette aynı ürün varsa toplam adedi kontrol et
         sepetteki_adet = sum(item["adet"] for item in self.sepet if item["urun_id"] == urun_id)
         if sepetteki_adet + adet > urun_doc["stok"]:
             QMessageBox.warning(
@@ -83,7 +155,6 @@ class SiparisDialog(QDialog):
             )
             return
 
-        # Aynı ürün zaten sepetteyse miktarını artır
         for item in self.sepet:
             if item["urun_id"] == urun_id:
                 item["adet"] += adet
@@ -147,8 +218,6 @@ class SiparisDialog(QDialog):
 
 
 class MainWindow(QMainWindow):
-    """Ana uygulama penceresi (4 işlevsel ekran)."""
-
     def __init__(self):
         super().__init__()
         uic.loadUi(os.path.join(BASE_DIR, "ui", "main_window.ui"), self)
@@ -156,7 +225,6 @@ class MainWindow(QMainWindow):
         self.db = Database()
         self.exporter = FisExporter(os.path.join(BASE_DIR, "exports"))
 
-        # Seçili kayıt ID'leri
         self.secili_urun_id = None
         self.secili_musteri_id = None
         self.secili_siparis_id = None
@@ -166,6 +234,7 @@ class MainWindow(QMainWindow):
         self._grafik_hazirla()
         self._sinyalleri_bagla()
         self._tum_verileri_yukle()
+        self.statusBar().showMessage("Uygulama hazır.")
 
     def _baglanti_kontrol(self):
         try:
@@ -181,7 +250,6 @@ class MainWindow(QMainWindow):
             sys.exit(1)
 
     def _arayuzu_hazirla(self):
-        # ComboBox seçenekleri
         self.cmbUrunKategori.clear()
         self.cmbUrunKategori.addItems(KATEGORILER)
 
@@ -196,7 +264,6 @@ class MainWindow(QMainWindow):
         self.cmbSiparisDurumFiltre.addItem("Tümü")
         self.cmbSiparisDurumFiltre.addItems(Siparis.GECERLI_DURUMLAR)
 
-        # Tablo ayarları
         self._tablo_yapilandir(self.tblUrunler, ["ID", "Ürün Adı", "Kategori", "Fiyat (TL)", "Stok"])
         self._tablo_yapilandir(self.tblMusteriler, ["ID", "Ad Soyad", "E-posta", "Telefon", "Şehir", "Adres"])
         self._tablo_yapilandir(self.tblSiparisler, ["ID", "Tarih", "Müşteri", "Ürün Sayısı", "Toplam (TL)", "Durum"])
@@ -208,6 +275,7 @@ class MainWindow(QMainWindow):
         tablo.setSelectionBehavior(tablo.SelectRows)
         tablo.setSelectionMode(tablo.SingleSelection)
         tablo.setEditTriggers(tablo.NoEditTriggers)
+        tablo.setAlternatingRowColors(True)
         tablo.setColumnHidden(0, True)  # MongoDB _id sütununu gizle
 
     def _grafik_hazirla(self):
@@ -243,6 +311,7 @@ class MainWindow(QMainWindow):
         self.txtSiparisAra.textChanged.connect(self.siparisleri_yukle)
         self.cmbSiparisDurumFiltre.currentIndexChanged.connect(self.siparisleri_yukle)
         self.tblSiparisler.itemSelectionChanged.connect(self.siparis_secildi)
+        self.tblSiparisler.cellDoubleClicked.connect(self.siparis_detay_goster)
 
         # Raporlar ekranı
         self.btnRaporYenile.clicked.connect(self.raporlari_yukle)
@@ -255,10 +324,10 @@ class MainWindow(QMainWindow):
         self.raporlari_yukle()
 
     def sekme_degisti(self, index):
-        if index == 3:  # Raporlar sekmesi
+        if index == 3:
             self.raporlari_yukle()
 
-    # ==================== ÜRÜN İŞLEMLERİ ====================
+    # --- ÜRÜN EKRANI ---
     def urunleri_yukle(self):
         arama = self.txtUrunAra.text()
         kategori = self.cmbUrunKategoriFiltre.currentText()
@@ -269,7 +338,7 @@ class MainWindow(QMainWindow):
 
         for row, u in enumerate(kayitlar):
             degerler = [str(u["_id"]), u["ad"], u["kategori"], f"{u['fiyat']:.2f}", str(u["stok"])]
-            kritik = u["stok"] <= 5
+            kritik = u["stok"] <= 5  # stok 5 ve altındaysa satırı kırmızı vurgula
             for col, val in enumerate(degerler):
                 item = QTableWidgetItem(val)
                 if kritik:
@@ -309,6 +378,7 @@ class MainWindow(QMainWindow):
         self.db.urun_ekle(urun)
         self.urun_form_temizle()
         self.urunleri_yukle()
+        self.statusBar().showMessage("Yeni ürün eklendi.", 4000)
         QMessageBox.information(self, "Başarılı", "Ürün başarıyla eklendi.")
 
     def urun_guncelle(self):
@@ -331,6 +401,7 @@ class MainWindow(QMainWindow):
         self.db.urun_guncelle(self.secili_urun_id, urun)
         self.urun_form_temizle()
         self.urunleri_yukle()
+        self.statusBar().showMessage("Ürün bilgileri güncellendi.", 4000)
         QMessageBox.information(self, "Başarılı", "Ürün güncellendi.")
 
     def urun_sil(self):
@@ -345,8 +416,9 @@ class MainWindow(QMainWindow):
             self.db.urun_sil(self.secili_urun_id)
             self.urun_form_temizle()
             self.urunleri_yukle()
+            self.statusBar().showMessage("Ürün silindi.", 4000)
 
-    # ==================== MÜŞTERİ İŞLEMLERİ ====================
+    # --- MÜŞTERİ EKRANI ---
     def musterileri_yukle(self):
         kayitlar = self.db.musterileri_getir(self.txtMusteriAra.text())
         self.tblMusteriler.setRowCount(len(kayitlar))
@@ -391,6 +463,7 @@ class MainWindow(QMainWindow):
         self.db.musteri_ekle(musteri)
         self.musteri_form_temizle()
         self.musterileri_yukle()
+        self.statusBar().showMessage("Yeni müşteri eklendi.", 4000)
         QMessageBox.information(self, "Başarılı", "Müşteri başarıyla eklendi.")
 
     def musteri_guncelle(self):
@@ -414,6 +487,7 @@ class MainWindow(QMainWindow):
         self.db.musteri_guncelle(self.secili_musteri_id, musteri)
         self.musteri_form_temizle()
         self.musterileri_yukle()
+        self.statusBar().showMessage("Müşteri bilgileri güncellendi.", 4000)
         QMessageBox.information(self, "Başarılı", "Müşteri bilgileri güncellendi.")
 
     def musteri_sil(self):
@@ -428,8 +502,9 @@ class MainWindow(QMainWindow):
             self.db.musteri_sil(self.secili_musteri_id)
             self.musteri_form_temizle()
             self.musterileri_yukle()
+            self.statusBar().showMessage("Müşteri silindi.", 4000)
 
-    # ==================== SİPARİŞ İŞLEMLERİ ====================
+    # --- SİPARİŞ EKRANI ---
     def siparisleri_yukle(self):
         arama = self.txtSiparisAra.text()
         durum = self.cmbSiparisDurumFiltre.currentText()
@@ -457,12 +532,37 @@ class MainWindow(QMainWindow):
         mevcut_durum = self.tblSiparisler.item(row, 5).text()
         self.cmbSiparisDurumGuncelle.setCurrentText(mevcut_durum)
 
+    def siparis_detay_goster(self, row, col):
+        siparis_id = self.tblSiparisler.item(row, 0).text()
+        s = self.db.siparis_getir_id(siparis_id)
+        if not s:
+            return
+
+        musteri = self.db.musteri_getir_id(s["musteri_id"])
+        adres = f"{musteri['adres']} / {musteri['sehir']}" if musteri else "-"
+
+        urun_satirlari = [
+            f"• {u['ad']} x {u['adet']} adet ({u['ara_toplam']:.2f} TL)"
+            for u in s.get("urunler", [])
+        ]
+
+        mesaj = (
+            f"Müşteri: {s.get('musteri_ad', '-')}\n"
+            f"Tarih: {s.get('tarih', '-')}\n"
+            f"Durum: {s.get('durum', '-')}\n"
+            f"Adres: {adres}\n\n"
+            f"Ürünler:\n" + "\n".join(urun_satirlari) +
+            f"\n\nToplam Tutar: {s.get('toplam_tutar', 0):.2f} TL"
+        )
+        QMessageBox.information(self, "Sipariş Detayı", mesaj)
+
     def yeni_siparis_ac(self):
         dialog = SiparisDialog(self.db, self)
         if dialog.exec_() == QDialog.Accepted:
             self.siparisleri_yukle()
-            self.urunleri_yukle()  # Stok değiştiği için ürünleri de yenile
+            self.urunleri_yukle()
             self.raporlari_yukle()
+            self.statusBar().showMessage("Yeni sipariş oluşturuldu.", 4000)
 
     def siparis_durum_guncelle(self):
         if not self.secili_siparis_id:
@@ -470,21 +570,28 @@ class MainWindow(QMainWindow):
             return
 
         yeni_durum = self.cmbSiparisDurumGuncelle.currentText()
-        self.db.siparis_durum_guncelle(self.secili_siparis_id, yeni_durum)
+        iade_edildi = self.db.siparis_durum_guncelle(self.secili_siparis_id, yeni_durum)
         self.siparisleri_yukle()
+        self.urunleri_yukle()
         self.raporlari_yukle()
 
-        # GELİŞMİŞ ÖZELLİK: Sipariş kargoya verildiği an otomatik PDF ve TXT fiş oluştur
+        # Sipariş kargoya verildiği an otomatik PDF ve TXT fiş oluştur
         if yeni_durum == "Kargoya Verildi":
             self._fisi_disari_aktar(self.secili_siparis_id, otomatik=True)
+            self.statusBar().showMessage("Sipariş kargoya verildi ve fiş oluşturuldu.", 4000)
+        elif iade_edildi:
+            QMessageBox.information(self, "Stok İadesi", "Sipariş iptal edildi ve ürün stokları geri eklendi.")
+            self.statusBar().showMessage("Sipariş iptal edildi, stoklar iade edildi.", 4000)
         else:
             QMessageBox.information(self, "Başarılı", f"Sipariş durumu '{yeni_durum}' olarak güncellendi.")
+            self.statusBar().showMessage(f"Sipariş durumu güncellendi: {yeni_durum}", 4000)
 
     def secili_siparis_export(self):
         if not self.secili_siparis_id:
             QMessageBox.warning(self, "Uyarı", "Fiş dışa aktarmak için bir sipariş seçin.")
             return
         self._fisi_disari_aktar(self.secili_siparis_id, otomatik=False)
+        self.statusBar().showMessage("Fiş PDF ve TXT olarak dışa aktarıldı.", 4000)
 
     def _fisi_disari_aktar(self, siparis_id: str, otomatik: bool = False):
         siparis_doc = self.db.siparis_getir_id(siparis_id)
@@ -513,8 +620,9 @@ class MainWindow(QMainWindow):
             self.secili_siparis_id = None
             self.siparisleri_yukle()
             self.raporlari_yukle()
+            self.statusBar().showMessage("Sipariş silindi.", 4000)
 
-    # ==================== RAPORLAR & GRAFİK ====================
+    # --- RAPORLAR VE GRAFİK ---
     def raporlari_yukle(self):
         ozet = self.db.rapor_ozeti_getir()
         self.lblToplamCiro.setText(f"Toplam Ciro: {ozet['toplam_ciro']:.2f} TL")
@@ -529,7 +637,7 @@ class MainWindow(QMainWindow):
         if kategori_satis:
             kategoriler = list(kategori_satis.keys())
             tutarlar = list(kategori_satis.values())
-            ax.bar(kategoriler, tutarlar, color="#3b82f6")
+            ax.bar(kategoriler, tutarlar, color="#2563eb")
             ax.set_title("Kategori Bazlı Satış Tutarı (TL)")
             ax.set_ylabel("Tutar (TL)")
             ax.tick_params(axis="x", rotation=20)
@@ -543,6 +651,7 @@ class MainWindow(QMainWindow):
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
+    app.setStyleSheet(STIL)
     pencere = MainWindow()
     pencere.show()
     sys.exit(app.exec_())
