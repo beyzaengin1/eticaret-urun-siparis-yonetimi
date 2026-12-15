@@ -37,14 +37,23 @@ class Database:
             {"$set": {"kurtarma_kodu": "PERS-2026"}},
         )
 
-        # Daha önce yetki alanı olmadan oluşmuş hesaplara rol bazlı varsayılan yetkileri ekle
-        for doc in self.kullanicilar.find({"yetkiler": {"$exists": False}}):
-            varsayilan = Kullanici.varsayilan_yetkiler(doc.get("rol", "Çalışan"))
-            self.kullanicilar.update_one({"_id": doc["_id"]}, {"$set": {"yetkiler": varsayilan}})
+        # Eksik yetkileri tamamla ve açık metin kalmış eski şifreleri SHA-256'ya dönüştür
+        for doc in self.kullanicilar.find({}):
+            guncelleme = {}
+            if "yetkiler" not in doc:
+                guncelleme["yetkiler"] = Kullanici.varsayilan_yetkiler(doc.get("rol", "Çalışan"))
+
+            kayitli_sifre = str(doc.get("sifre", ""))
+            if kayitli_sifre and not Kullanici.hashli_mi(kayitli_sifre):
+                guncelleme["sifre"] = Kullanici.sifre_hashle(kayitli_sifre)
+
+            if guncelleme:
+                self.kullanicilar.update_one({"_id": doc["_id"]}, {"$set": guncelleme})
 
     def kullanici_dogrula(self, kullanici_adi: str, sifre: str):
+        sifre_hash = Kullanici.sifre_hashle(sifre)
         doc = self.kullanicilar.find_one(
-            {"kullanici_adi": kullanici_adi.strip(), "sifre": sifre.strip()}
+            {"kullanici_adi": kullanici_adi.strip(), "sifre": sifre_hash}
         )
         if not doc:
             return None
@@ -88,7 +97,7 @@ class Database:
     def kullanici_sifre_guncelle(self, kullanici_id: str, yeni_sifre: str):
         self.kullanicilar.update_one(
             {"_id": ObjectId(kullanici_id)},
-            {"$set": {"sifre": yeni_sifre.strip()}},
+            {"$set": {"sifre": Kullanici.sifre_hashle(yeni_sifre)}},
         )
 
     def kullanici_sifre_sifirla(self, kullanici_adi: str, kurtarma_kodu: str, yeni_sifre: str):
@@ -101,15 +110,16 @@ class Database:
         if not doc:
             return None
 
+        yeni_hash = Kullanici.sifre_hashle(yeni_sifre)
         self.kullanicilar.update_one(
             {"_id": doc["_id"]},
-            {"$set": {"sifre": yeni_sifre.strip()}},
+            {"$set": {"sifre": yeni_hash}},
         )
         return Kullanici(
             kullanici_adi=doc["kullanici_adi"],
             ad_soyad=doc["ad_soyad"],
             rol=doc["rol"],
-            sifre=yeni_sifre.strip(),
+            sifre=yeni_hash,
             kurtarma_kodu=doc.get("kurtarma_kodu", ""),
             yetkiler=doc.get("yetkiler"),
             kullanici_id=str(doc["_id"]),

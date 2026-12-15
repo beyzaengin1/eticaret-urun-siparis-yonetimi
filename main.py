@@ -599,7 +599,7 @@ class SifreDegistirDialog(QDialog):
         buton_layout.addWidget(btn_kaydet)
         layout.addLayout(buton_layout)
 
-    def sifreyi_kaydet(self):
+def sifreyi_kaydet(self):
         mevcut = self.txtMevcutSifre.text().strip()
         yeni = self.txtYeniSifre.text().strip()
         tekrar = self.txtYeniSifreTekrar.text().strip()
@@ -608,7 +608,7 @@ class SifreDegistirDialog(QDialog):
             QMessageBox.warning(self, "Eksik Bilgi", "Tüm şifre alanlarını doldurmalısınız.")
             return
 
-        if mevcut != self.aktif_kullanici.sifre:
+        if Kullanici.sifre_hashle(mevcut) != self.aktif_kullanici.sifre:
             QMessageBox.warning(self, "Hata", "Mevcut şifrenizi yanlış girdiniz.")
             self.txtMevcutSifre.clear()
             self.txtMevcutSifre.setFocus()
@@ -627,9 +627,9 @@ class SifreDegistirDialog(QDialog):
             return
 
         self.db.kullanici_sifre_guncelle(self.aktif_kullanici.id, yeni)
-        self.aktif_kullanici.sifre = yeni
+        self.aktif_kullanici.sifre = Kullanici.sifre_hashle(yeni)
         QMessageBox.information(self, "Başarılı", "Şifreniz başarıyla güncellendi.")
-        self.accept()
+        self.accept() 
 
 
 class SiparisDialog(QDialog):

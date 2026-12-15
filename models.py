@@ -1,3 +1,4 @@
+import hashlib
 from datetime import datetime
 
 
@@ -14,6 +15,16 @@ class Kullanici:
         ("rapor_goruntule", "Raporlar ve Analiz Ekranını Görme"),
         ("log_goruntule", "İşlem Geçmişini (Log) Görme"),
     ]
+
+    @staticmethod
+    def sifre_hashle(sifre: str) -> str:
+        """Şifreyi SHA-256 algoritmasıyla tek yönlü özet (hash) metnine çevirir."""
+        return hashlib.sha256(sifre.strip().encode("utf-8")).hexdigest()
+
+    @staticmethod
+    def hashli_mi(deger: str) -> bool:
+        """Metnin 64 karakterlik geçerli bir SHA-256 özeti olup olmadığını kontrol eder."""
+        return len(deger) == 64 and all(c in "0123456789abcdef" for c in deger.lower())
 
     @classmethod
     def varsayilan_yetkiler(cls, rol: str) -> dict:
@@ -83,11 +94,12 @@ class Kullanici:
         return True, ""
 
     def to_dict(self) -> dict:
+        sifre_kayit = self.sifre if self.hashli_mi(self.sifre) else self.sifre_hashle(self.sifre)
         return {
             "kullanici_adi": self.kullanici_adi,
             "ad_soyad": self.ad_soyad,
             "rol": self.rol,
-            "sifre": self.sifre,
+            "sifre": sifre_kayit,
             "kurtarma_kodu": self.kurtarma_kodu,
             "yetkiler": self.yetkiler,
         }
