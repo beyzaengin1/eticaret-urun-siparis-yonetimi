@@ -2,613 +2,486 @@
 <ui version="4.0">
  <class>MainWindow</class>
  <widget class="QMainWindow" name="MainWindow">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>980</width>
-    <height>650</height>
-   </rect>
-  </property>
-  <property name="windowTitle">
-   <string>E-Ticaret Ürün ve Sipariş Yönetimi</string>
-  </property>
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1160</width><height>720</height></rect></property>
+  <property name="windowTitle"><string>E-Ticaret Ürün ve Sipariş Yönetimi</string></property>
   <widget class="QWidget" name="centralwidget">
-   <layout class="QGridLayout" name="gridLayout">
-    <item row="0" column="0">
+   <layout class="QVBoxLayout" name="verticalLayoutMain">
+    <property name="spacing"><number>10</number></property>
+    <property name="leftMargin"><number>14</number></property>
+    <property name="topMargin"><number>12</number></property>
+    <property name="rightMargin"><number>14</number></property>
+    <property name="bottomMargin"><number>10</number></property>
+    <item>
+     <widget class="QFrame" name="headerFrame">
+      <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+      <layout class="QHBoxLayout" name="headerLayout">
+       <property name="spacing"><number>12</number></property>
+       <property name="leftMargin"><number>18</number></property>
+       <property name="topMargin"><number>12</number></property>
+       <property name="rightMargin"><number>18</number></property>
+       <property name="bottomMargin"><number>12</number></property>
+       <item>
+        <layout class="QVBoxLayout" name="headerTextLayout">
+         <property name="spacing"><number>2</number></property>
+         <item><widget class="QLabel" name="lblAppTitle"><property name="text"><string>E-Ticaret Ürün ve Sipariş Yönetimi</string></property></widget></item>
+         <item><widget class="QLabel" name="lblAppSubtitle"><property name="text"><string>Ürün stoğu, müşteri kayıtları, sipariş takibi ve kargo fişi paneli</string></property></widget></item>
+        </layout>
+       </item>
+       <item><spacer name="spacerHeader"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+       <item><widget class="QLabel" name="lblAktifKullanici"><property name="text"><string>Aktif Kullanıcı: -</string></property></widget></item>
+      </layout>
+     </widget>
+    </item>
+    <item>
      <widget class="QTabWidget" name="tabWidget">
-      <property name="enabled">
-       <bool>true</bool>
-      </property>
-      <property name="currentIndex">
-       <number>2</number>
-      </property>
-      <widget class="QWidget" name="tab">
-       <attribute name="title">
-        <string>Ürün Yönetimi</string>
-       </attribute>
-       <widget class="QLineEdit" name="txtUrunAd">
-        <property name="geometry">
-         <rect>
-          <x>80</x>
-          <y>60</y>
-          <width>113</width>
-          <height>22</height>
-         </rect>
-        </property>
-       </widget>
-       <widget class="QComboBox" name="cmbUrunKategori">
-        <property name="geometry">
-         <rect>
-          <x>290</x>
-          <y>60</y>
-          <width>73</width>
-          <height>22</height>
-         </rect>
-        </property>
-       </widget>
-       <widget class="QDoubleSpinBox" name="spnUrunFiyat">
-        <property name="geometry">
-         <rect>
-          <x>490</x>
-          <y>60</y>
-          <width>62</width>
-          <height>22</height>
-         </rect>
-        </property>
-       </widget>
-       <widget class="QSpinBox" name="spnUrunStok">
-        <property name="geometry">
-         <rect>
-          <x>660</x>
-          <y>60</y>
-          <width>42</width>
-          <height>22</height>
-         </rect>
-        </property>
-        <property name="maximum">
-         <number>99999</number>
-        </property>
-       </widget>
-       <widget class="QLabel" name="label">
-        <property name="geometry">
-         <rect>
-          <x>20</x>
-          <y>60</y>
-          <width>55</width>
-          <height>16</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Ürün Adı:</string>
-        </property>
-       </widget>
-       <widget class="QLabel" name="label_2">
-        <property name="geometry">
-         <rect>
-          <x>230</x>
-          <y>60</y>
-          <width>55</width>
-          <height>16</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Kategori:</string>
-        </property>
-       </widget>
-       <widget class="QLabel" name="label_3">
-        <property name="geometry">
-         <rect>
-          <x>420</x>
-          <y>60</y>
-          <width>55</width>
-          <height>16</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Fiyat (TL):</string>
-        </property>
-       </widget>
-       <widget class="QLabel" name="label_4">
-        <property name="geometry">
-         <rect>
-          <x>610</x>
-          <y>60</y>
-          <width>55</width>
-          <height>16</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Stok:</string>
-        </property>
-       </widget>
-       <widget class="QPushButton" name="btnUrunEkle">
-        <property name="geometry">
-         <rect>
-          <x>80</x>
-          <y>120</y>
-          <width>93</width>
-          <height>28</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Ekle</string>
-        </property>
-       </widget>
-       <widget class="QPushButton" name="btnUrunSil">
-        <property name="geometry">
-         <rect>
-          <x>220</x>
-          <y>120</y>
-          <width>93</width>
-          <height>28</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Sil</string>
-        </property>
-       </widget>
-       <widget class="QPushButton" name="btnUrunGuncelle">
-        <property name="geometry">
-         <rect>
-          <x>360</x>
-          <y>120</y>
-          <width>93</width>
-          <height>28</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Güncelle</string>
-        </property>
-       </widget>
-       <widget class="QPushButton" name="btnUrunTemizle">
-        <property name="geometry">
-         <rect>
-          <x>510</x>
-          <y>120</y>
-          <width>93</width>
-          <height>28</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Temizle</string>
-        </property>
-       </widget>
-       <widget class="QLineEdit" name="txtUrunAra">
-        <property name="geometry">
-         <rect>
-          <x>80</x>
-          <y>210</y>
-          <width>113</width>
-          <height>22</height>
-         </rect>
-        </property>
-        <property name="placeholderText">
-         <string>Ürün adına göre ara...</string>
-        </property>
-       </widget>
-       <widget class="QComboBox" name="cmbUrunKategoriFiltre">
-        <property name="geometry">
-         <rect>
-          <x>300</x>
-          <y>210</y>
-          <width>73</width>
-          <height>22</height>
-         </rect>
-        </property>
-       </widget>
-       <widget class="QCheckBox" name="chkKritikStok">
-        <property name="geometry">
-         <rect>
-          <x>470</x>
-          <y>210</y>
-          <width>171</width>
-          <height>20</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Sadece Kritik Stok (≤ 5)</string>
-        </property>
-       </widget>
-       <widget class="QTableWidget" name="tblUrunler">
-        <property name="geometry">
-         <rect>
-          <x>30</x>
-          <y>290</y>
-          <width>881</width>
-          <height>261</height>
-         </rect>
-        </property>
-       </widget>
+      <property name="currentIndex"><number>0</number></property>
+      <widget class="QWidget" name="tabUrun">
+       <attribute name="title"><string>Ürün Yönetimi</string></attribute>
+       <layout class="QVBoxLayout" name="layoutTabUrun">
+        <property name="spacing"><number>12</number></property>
+        <property name="leftMargin"><number>14</number></property>
+        <property name="topMargin"><number>14</number></property>
+        <property name="rightMargin"><number>14</number></property>
+        <property name="bottomMargin"><number>14</number></property>
+        <item>
+         <widget class="QGroupBox" name="grpUrunForm">
+          <property name="title"><string>Ürün Bilgileri</string></property>
+          <layout class="QVBoxLayout" name="layoutUrunFormMain">
+           <property name="spacing"><number>10</number></property>
+           <item>
+            <layout class="QGridLayout" name="gridUrunForm">
+             <property name="horizontalSpacing"><number>14</number></property>
+             <property name="verticalSpacing"><number>10</number></property>
+             <item row="0" column="0"><widget class="QLabel" name="lblUrunAd"><property name="text"><string>Ürün Adı:</string></property></widget></item>
+             <item row="0" column="1"><widget class="QLineEdit" name="txtUrunAd"><property name="placeholderText"><string>Örn: Kablosuz Mekanik Klavye</string></property></widget></item>
+             <item row="0" column="2"><widget class="QLabel" name="lblUrunKategori"><property name="text"><string>Kategori:</string></property></widget></item>
+             <item row="0" column="3"><widget class="QComboBox" name="cmbUrunKategori"><property name="minimumSize"><size><width>180</width><height>0</height></size></property></widget></item>
+             <item row="1" column="0"><widget class="QLabel" name="lblUrunFiyat"><property name="text"><string>Fiyat (TL):</string></property></widget></item>
+             <item row="1" column="1"><widget class="QDoubleSpinBox" name="spnUrunFiyat"><property name="maximum"><double>999999.99</double></property></widget></item>
+             <item row="1" column="2"><widget class="QLabel" name="lblUrunStok"><property name="text"><string>Stok Adedi:</string></property></widget></item>
+             <item row="1" column="3"><widget class="QSpinBox" name="spnUrunStok"><property name="maximum"><number>99999</number></property></widget></item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="layoutUrunButonlar">
+             <property name="spacing"><number>8</number></property>
+             <item><widget class="QPushButton" name="btnUrunEkle"><property name="text"><string>Ürün Ekle</string></property></widget></item>
+             <item><widget class="QPushButton" name="btnUrunGuncelle"><property name="text"><string>Güncelle</string></property></widget></item>
+             <item><widget class="QPushButton" name="btnUrunSil"><property name="text"><string>Sil</string></property></widget></item>
+             <item><widget class="QPushButton" name="btnUrunTemizle"><property name="text"><string>Formu Temizle</string></property></widget></item>
+             <item><spacer name="spacerUrunBtn"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="grpUrunFiltre">
+          <property name="title"><string>Arama ve Filtreleme</string></property>
+          <layout class="QHBoxLayout" name="layoutUrunFiltre">
+           <property name="spacing"><number>12</number></property>
+           <item><widget class="QLineEdit" name="txtUrunAra"><property name="placeholderText"><string>Ürün adına göre ara...</string></property></widget></item>
+           <item><widget class="QLabel" name="lblKatFiltre"><property name="text"><string>Kategori:</string></property></widget></item>
+           <item><widget class="QComboBox" name="cmbUrunKategoriFiltre"><property name="minimumSize"><size><width>170</width><height>0</height></size></property></widget></item>
+           <item><widget class="QCheckBox" name="chkKritikStok"><property name="text"><string>Sadece Kritik Stok (5 ve altı)</string></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+        <item><widget class="QTableWidget" name="tblUrunler"/></item>
+       </layout>
       </widget>
-      <widget class="QWidget" name="tab_3">
-       <attribute name="title">
-        <string>Müşteri Yönetimi</string>
-       </attribute>
-       <widget class="QLineEdit" name="txtMusteriAd">
-        <property name="geometry">
-         <rect>
-          <x>90</x>
-          <y>50</y>
-          <width>113</width>
-          <height>22</height>
-         </rect>
-        </property>
-       </widget>
-       <widget class="QLineEdit" name="txtMusteriEmail">
-        <property name="geometry">
-         <rect>
-          <x>280</x>
-          <y>50</y>
-          <width>113</width>
-          <height>22</height>
-         </rect>
-        </property>
-       </widget>
-       <widget class="QLineEdit" name="txtMusteriTelefon">
-        <property name="geometry">
-         <rect>
-          <x>450</x>
-          <y>50</y>
-          <width>113</width>
-          <height>22</height>
-         </rect>
-        </property>
-       </widget>
-       <widget class="QLineEdit" name="txtMusteriSehir">
-        <property name="geometry">
-         <rect>
-          <x>610</x>
-          <y>50</y>
-          <width>113</width>
-          <height>22</height>
-         </rect>
-        </property>
-       </widget>
-       <widget class="QLineEdit" name="txtMusteriAdres">
-        <property name="geometry">
-         <rect>
-          <x>770</x>
-          <y>50</y>
-          <width>113</width>
-          <height>22</height>
-         </rect>
-        </property>
-       </widget>
-       <widget class="QLabel" name="label_5">
-        <property name="geometry">
-         <rect>
-          <x>30</x>
-          <y>50</y>
-          <width>71</width>
-          <height>16</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Ad Soyad:</string>
-        </property>
-       </widget>
-       <widget class="QLabel" name="label_6">
-        <property name="geometry">
-         <rect>
-          <x>220</x>
-          <y>50</y>
-          <width>55</width>
-          <height>16</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>E-posta:</string>
-        </property>
-       </widget>
-       <widget class="QLabel" name="label_7">
-        <property name="geometry">
-         <rect>
-          <x>400</x>
-          <y>50</y>
-          <width>55</width>
-          <height>16</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Telefon:</string>
-        </property>
-       </widget>
-       <widget class="QLabel" name="label_8">
-        <property name="geometry">
-         <rect>
-          <x>570</x>
-          <y>50</y>
-          <width>55</width>
-          <height>16</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Şehir:</string>
-        </property>
-       </widget>
-       <widget class="QLabel" name="label_9">
-        <property name="geometry">
-         <rect>
-          <x>730</x>
-          <y>50</y>
-          <width>55</width>
-          <height>16</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Adres:</string>
-        </property>
-       </widget>
-       <widget class="QPushButton" name="btnMusteriEkle">
-        <property name="geometry">
-         <rect>
-          <x>110</x>
-          <y>140</y>
-          <width>93</width>
-          <height>28</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Ekle</string>
-        </property>
-       </widget>
-       <widget class="QPushButton" name="btnMusteriGuncelle">
-        <property name="geometry">
-         <rect>
-          <x>290</x>
-          <y>140</y>
-          <width>93</width>
-          <height>28</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Güncelle</string>
-        </property>
-       </widget>
-       <widget class="QPushButton" name="btnMusteriSil">
-        <property name="geometry">
-         <rect>
-          <x>460</x>
-          <y>140</y>
-          <width>93</width>
-          <height>28</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Sil</string>
-        </property>
-       </widget>
-       <widget class="QPushButton" name="btnMusteriTemizle">
-        <property name="geometry">
-         <rect>
-          <x>640</x>
-          <y>140</y>
-          <width>93</width>
-          <height>28</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Temizle</string>
-        </property>
-       </widget>
-       <widget class="QLineEdit" name="txtMusteriAra">
-        <property name="geometry">
-         <rect>
-          <x>110</x>
-          <y>230</y>
-          <width>221</width>
-          <height>22</height>
-         </rect>
-        </property>
-        <property name="placeholderText">
-         <string>Ad, telefon veya şehre göre ara...</string>
-        </property>
-       </widget>
-       <widget class="QTableWidget" name="tblMusteriler">
-        <property name="geometry">
-         <rect>
-          <x>40</x>
-          <y>310</y>
-          <width>861</width>
-          <height>221</height>
-         </rect>
-        </property>
-       </widget>
+      <widget class="QWidget" name="tabMusteri">
+       <attribute name="title"><string>Müşteri Yönetimi</string></attribute>
+       <layout class="QVBoxLayout" name="layoutTabMusteri">
+        <property name="spacing"><number>12</number></property>
+        <property name="leftMargin"><number>14</number></property>
+        <property name="topMargin"><number>14</number></property>
+        <property name="rightMargin"><number>14</number></property>
+        <property name="bottomMargin"><number>14</number></property>
+        <item>
+         <widget class="QGroupBox" name="grpMusteriForm">
+          <property name="title"><string>Müşteri Bilgileri</string></property>
+          <layout class="QVBoxLayout" name="layoutMusteriFormMain">
+           <property name="spacing"><number>10</number></property>
+           <item>
+            <layout class="QGridLayout" name="gridMusteriForm">
+             <property name="horizontalSpacing"><number>14</number></property>
+             <property name="verticalSpacing"><number>10</number></property>
+             <item row="0" column="0"><widget class="QLabel" name="lblMusteriAd"><property name="text"><string>Ad Soyad:</string></property></widget></item>
+             <item row="0" column="1"><widget class="QLineEdit" name="txtMusteriAd"><property name="placeholderText"><string>Örn: Ahmet Yılmaz</string></property></widget></item>
+             <item row="0" column="2"><widget class="QLabel" name="lblMusteriEmail"><property name="text"><string>E-posta:</string></property></widget></item>
+             <item row="0" column="3"><widget class="QLineEdit" name="txtMusteriEmail"><property name="placeholderText"><string>ornek@mail.com</string></property></widget></item>
+             <item row="1" column="0"><widget class="QLabel" name="lblMusteriTelefon"><property name="text"><string>Telefon:</string></property></widget></item>
+             <item row="1" column="1"><widget class="QLineEdit" name="txtMusteriTelefon"><property name="placeholderText"><string>05XX XXX XX XX</string></property></widget></item>
+             <item row="1" column="2"><widget class="QLabel" name="lblMusteriSehir"><property name="text"><string>Şehir:</string></property></widget></item>
+             <item row="1" column="3"><widget class="QLineEdit" name="txtMusteriSehir"><property name="placeholderText"><string>Örn: Bursa</string></property></widget></item>
+             <item row="2" column="0"><widget class="QLabel" name="lblMusteriAdres"><property name="text"><string>Adres:</string></property></widget></item>
+             <item row="2" column="1" colspan="3"><widget class="QLineEdit" name="txtMusteriAdres"><property name="placeholderText"><string>Açık teslimat adresi...</string></property></widget></item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="layoutMusteriButonlar">
+             <property name="spacing"><number>8</number></property>
+             <item><widget class="QPushButton" name="btnMusteriEkle"><property name="text"><string>Müşteri Ekle</string></property></widget></item>
+             <item><widget class="QPushButton" name="btnMusteriGuncelle"><property name="text"><string>Güncelle</string></property></widget></item>
+             <item><widget class="QPushButton" name="btnMusteriSil"><property name="text"><string>Sil</string></property></widget></item>
+             <item><widget class="QPushButton" name="btnMusteriTemizle"><property name="text"><string>Formu Temizle</string></property></widget></item>
+             <item><spacer name="spacerMusteriBtn"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="grpMusteriAra">
+          <property name="title"><string>Müşteri Arama</string></property>
+          <layout class="QHBoxLayout" name="layoutMusteriAra">
+           <item><widget class="QLineEdit" name="txtMusteriAra"><property name="placeholderText"><string>Ad soyad, telefon veya şehre göre ara...</string></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+        <item><widget class="QTableWidget" name="tblMusteriler"/></item>
+       </layout>
       </widget>
-      <widget class="QWidget" name="tab_2">
-       <attribute name="title">
-        <string>Sipariş Yönetimi</string>
-       </attribute>
-       <widget class="QPushButton" name="btnYeniSiparis">
-        <property name="geometry">
-         <rect>
-          <x>30</x>
-          <y>70</y>
-          <width>131</width>
-          <height>28</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Yeni Sipariş Oluştur</string>
-        </property>
-       </widget>
-       <widget class="QComboBox" name="cmbSiparisDurumGuncelle">
-        <property name="geometry">
-         <rect>
-          <x>180</x>
-          <y>70</y>
-          <width>73</width>
-          <height>22</height>
-         </rect>
-        </property>
-       </widget>
-       <widget class="QPushButton" name="btnDurumGuncelle">
-        <property name="geometry">
-         <rect>
-          <x>300</x>
-          <y>70</y>
-          <width>131</width>
-          <height>28</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Durumu Güncelle</string>
-        </property>
-       </widget>
-       <widget class="QPushButton" name="btnFisExport">
-        <property name="geometry">
-         <rect>
-          <x>490</x>
-          <y>70</y>
-          <width>161</width>
-          <height>28</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Fiş Dışa Aktar (PDF/TXT)</string>
-        </property>
-       </widget>
-       <widget class="QPushButton" name="btnSiparisSil">
-        <property name="geometry">
-         <rect>
-          <x>720</x>
-          <y>70</y>
-          <width>93</width>
-          <height>28</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Siparişi Sil</string>
-        </property>
-       </widget>
-       <widget class="QLineEdit" name="txtSiparisAra">
-        <property name="geometry">
-         <rect>
-          <x>40</x>
-          <y>150</y>
-          <width>161</width>
-          <height>22</height>
-         </rect>
-        </property>
-        <property name="placeholderText">
-         <string>Müşteri adına göre ara...</string>
-        </property>
-       </widget>
-       <widget class="QTableWidget" name="tblSiparisler">
-        <property name="geometry">
-         <rect>
-          <x>40</x>
-          <y>240</y>
-          <width>871</width>
-          <height>291</height>
-         </rect>
-        </property>
-       </widget>
-       <widget class="QComboBox" name="cmbSiparisDurumFiltre">
-        <property name="geometry">
-         <rect>
-          <x>240</x>
-          <y>150</y>
-          <width>73</width>
-          <height>22</height>
-         </rect>
-        </property>
-       </widget>
+      <widget class="QWidget" name="tabSiparis">
+       <attribute name="title"><string>Sipariş Yönetimi</string></attribute>
+       <layout class="QVBoxLayout" name="layoutTabSiparis">
+        <property name="spacing"><number>12</number></property>
+        <property name="leftMargin"><number>14</number></property>
+        <property name="topMargin"><number>14</number></property>
+        <property name="rightMargin"><number>14</number></property>
+        <property name="bottomMargin"><number>14</number></property>
+        <item>
+         <widget class="QGroupBox" name="grpSiparisIslem">
+          <property name="title"><string>Sipariş İşlemleri</string></property>
+          <layout class="QVBoxLayout" name="layoutSiparisIslemAna">
+           <property name="spacing"><number>10</number></property>
+           <item>
+            <layout class="QHBoxLayout" name="layoutSiparisIslem">
+             <property name="spacing"><number>10</number></property>
+             <item><widget class="QPushButton" name="btnYeniSiparis"><property name="text"><string>+ Yeni Sipariş Oluştur</string></property></widget></item>
+             <item><widget class="QPushButton" name="btnSiparisDetay"><property name="text"><string>Durum Güncelle / Detay</string></property></widget></item>
+             <item><spacer name="spacerSiparisIslem"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+             <item><widget class="QPushButton" name="btnFisExport"><property name="text"><string>Fiş Dışa Aktar (PDF/TXT)</string></property></widget></item>
+             <item><widget class="QPushButton" name="btnSiparisSil"><property name="text"><string>Siparişi Sil</string></property></widget></item>
+            </layout>
+           </item>
+           <item><widget class="QLabel" name="lblSeciliSiparis"><property name="text"><string>Seçili Sipariş: Tablodan bir sipariş seçin</string></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="grpSiparisFiltre">
+          <property name="title"><string>Arama ve Filtreleme</string></property>
+          <layout class="QHBoxLayout" name="layoutSiparisFiltre">
+           <property name="spacing"><number>12</number></property>
+           <item><widget class="QLineEdit" name="txtSiparisAra"><property name="placeholderText"><string>Müşteri adına göre sipariş ara...</string></property></widget></item>
+           <item><widget class="QLabel" name="lblDurumFiltre"><property name="text"><string>Durum Filtresi:</string></property></widget></item>
+           <item><widget class="QComboBox" name="cmbSiparisDurumFiltre"><property name="minimumSize"><size><width>165</width><height>0</height></size></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+        <item><widget class="QTableWidget" name="tblSiparisler"/></item>
+       </layout>
       </widget>
-      <widget class="QWidget" name="tab_4">
-       <attribute name="title">
-        <string>Raporlar</string>
-       </attribute>
-       <widget class="QPushButton" name="btnRaporYenile">
-        <property name="geometry">
-         <rect>
-          <x>30</x>
-          <y>60</y>
-          <width>111</width>
-          <height>28</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Raporları Yenile</string>
-        </property>
-       </widget>
-       <widget class="QLabel" name="lblToplamCiro">
-        <property name="geometry">
-         <rect>
-          <x>30</x>
-          <y>120</y>
-          <width>141</width>
-          <height>16</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Toplam Ciro: 0.00 TL</string>
-        </property>
-       </widget>
-       <widget class="QLabel" name="lblToplamSiparis">
-        <property name="geometry">
-         <rect>
-          <x>30</x>
-          <y>140</y>
-          <width>111</width>
-          <height>16</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Toplam Sipariş: 0</string>
-        </property>
-       </widget>
-       <widget class="QLabel" name="lblToplamUrun">
-        <property name="geometry">
-         <rect>
-          <x>30</x>
-          <y>160</y>
-          <width>101</width>
-          <height>16</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Toplam Ürün: 0</string>
-        </property>
-       </widget>
-       <widget class="QLabel" name="lblKritikStokSayisi">
-        <property name="geometry">
-         <rect>
-          <x>30</x>
-          <y>180</y>
-          <width>121</width>
-          <height>16</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Kritik Stoklu Ürün: 0</string>
-        </property>
-       </widget>
-       <widget class="QWidget" name="widgetGrafik" native="true">
-        <property name="geometry">
-         <rect>
-          <x>20</x>
-          <y>270</y>
-          <width>911</width>
-          <height>261</height>
-         </rect>
-        </property>
-       </widget>
+      <widget class="QWidget" name="tabAyarlar">
+       <attribute name="title"><string>Ayarlar</string></attribute>
+       <layout class="QHBoxLayout" name="layoutTabAyarlar">
+        <property name="spacing"><number>16</number></property>
+        <property name="leftMargin"><number>14</number></property>
+        <property name="topMargin"><number>14</number></property>
+        <property name="rightMargin"><number>14</number></property>
+        <property name="bottomMargin"><number>14</number></property>
+        <item>
+         <widget class="QFrame" name="ayarMenuFrame">
+          <property name="minimumSize"><size><width>230</width><height>0</height></size></property>
+          <property name="maximumSize"><size><width>230</width><height>16777215</height></size></property>
+          <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+          <layout class="QVBoxLayout" name="layoutAyarMenu">
+           <property name="spacing"><number>8</number></property>
+           <property name="leftMargin"><number>12</number></property>
+           <property name="topMargin"><number>14</number></property>
+           <property name="rightMargin"><number>12</number></property>
+           <property name="bottomMargin"><number>14</number></property>
+           <item><widget class="QLabel" name="lblAyarMenuBaslik"><property name="text"><string>KATEGORİLER</string></property></widget></item>
+           <item>
+            <widget class="QPushButton" name="btnMenuHesap">
+             <property name="text"><string>Hesap ve Oturum</string></property>
+             <property name="checkable"><bool>true</bool></property>
+             <property name="checked"><bool>true</bool></property>
+             <property name="autoExclusive"><bool>true</bool></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnMenuRapor">
+             <property name="text"><string>Raporlar ve Analiz</string></property>
+             <property name="checkable"><bool>true</bool></property>
+             <property name="autoExclusive"><bool>true</bool></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnMenuLog">
+             <property name="text"><string>İşlem Geçmişi</string></property>
+             <property name="checkable"><bool>true</bool></property>
+             <property name="autoExclusive"><bool>true</bool></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnMenuKullanici">
+             <property name="text"><string>Kullanıcı Yönetimi</string></property>
+             <property name="checkable"><bool>true</bool></property>
+             <property name="autoExclusive"><bool>true</bool></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnMenuYetki">
+             <property name="text"><string>Kullanıcı Yetkilendirme</string></property>
+             <property name="checkable"><bool>true</bool></property>
+             <property name="autoExclusive"><bool>true</bool></property>
+            </widget>
+           </item>
+           <item><spacer name="spacerAyarMenu"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QStackedWidget" name="stackedAyarlar">
+          <property name="currentIndex"><number>0</number></property>
+          <widget class="QWidget" name="pageHesap">
+           <layout class="QVBoxLayout" name="layoutPageHesap">
+            <property name="spacing"><number>14</number></property>
+            <property name="leftMargin"><number>0</number></property>
+            <property name="topMargin"><number>0</number></property>
+            <property name="rightMargin"><number>0</number></property>
+            <property name="bottomMargin"><number>0</number></property>
+            <item>
+             <widget class="QGroupBox" name="grpHesapBilgi">
+              <property name="title"><string>Aktif Oturum Bilgileri</string></property>
+              <layout class="QGridLayout" name="gridHesapBilgi">
+               <property name="horizontalSpacing"><number>16</number></property>
+               <property name="verticalSpacing"><number>10</number></property>
+               <item row="0" column="0"><widget class="QLabel" name="lblHesapEtiket1"><property name="text"><string>Ad Soyad:</string></property></widget></item>
+               <item row="0" column="1"><widget class="QLabel" name="lblHesapAd"><property name="text"><string>-</string></property></widget></item>
+               <item row="1" column="0"><widget class="QLabel" name="lblHesapEtiket2"><property name="text"><string>Kullanıcı Adı:</string></property></widget></item>
+               <item row="1" column="1"><widget class="QLabel" name="lblHesapKadi"><property name="text"><string>-</string></property></widget></item>
+               <item row="2" column="0"><widget class="QLabel" name="lblHesapEtiket3"><property name="text"><string>Rol:</string></property></widget></item>
+               <item row="2" column="1"><widget class="QLabel" name="lblHesapRol"><property name="text"><string>-</string></property></widget></item>
+               <item row="3" column="0"><widget class="QLabel" name="lblHesapEtiket4"><property name="text"><string>Yetki Kapsamı:</string></property></widget></item>
+               <item row="3" column="1"><widget class="QLabel" name="lblHesapYetki"><property name="text"><string>-</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="grpHesapIslem">
+              <property name="title"><string>Güvenlik ve Oturum İşlemleri</string></property>
+              <layout class="QHBoxLayout" name="layoutHesapIslem">
+               <property name="spacing"><number>12</number></property>
+               <item><widget class="QPushButton" name="btnSifreDegistir"><property name="text"><string>Şifre Değiştir</string></property></widget></item>
+               <item><widget class="QPushButton" name="btnCikisYap"><property name="text"><string>Çıkış Yap</string></property></widget></item>
+               <item><spacer name="spacerHesapIslem"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+              </layout>
+             </widget>
+            </item>
+            <item><spacer name="spacerPageHesap"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="pageRapor">
+           <layout class="QVBoxLayout" name="layoutPageRapor">
+            <property name="spacing"><number>14</number></property>
+            <property name="leftMargin"><number>0</number></property>
+            <property name="topMargin"><number>0</number></property>
+            <property name="rightMargin"><number>0</number></property>
+            <property name="bottomMargin"><number>0</number></property>
+            <item>
+             <layout class="QHBoxLayout" name="layoutRaporUst">
+              <item><widget class="QLabel" name="lblRaporBaslik"><property name="text"><string>Genel Satış ve Stok Özeti</string></property></widget></item>
+              <item><spacer name="spacerRaporUst"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+              <item><widget class="QPushButton" name="btnRaporYenile"><property name="text"><string>Raporları Yenile</string></property></widget></item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="layoutKartlar">
+              <property name="spacing"><number>12</number></property>
+              <item>
+               <widget class="QFrame" name="cardCiro">
+                <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+                <layout class="QVBoxLayout" name="layoutCardCiro">
+                 <item><widget class="QLabel" name="lblCardBaslik1"><property name="text"><string>TOPLAM CİRO</string></property></widget></item>
+                 <item><widget class="QLabel" name="lblToplamCiro"><property name="text"><string>0.00 TL</string></property></widget></item>
+                </layout>
+               </widget>
+              </item>
+              <item>
+               <widget class="QFrame" name="cardSiparis">
+                <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+                <layout class="QVBoxLayout" name="layoutCardSiparis">
+                 <item><widget class="QLabel" name="lblCardBaslik2"><property name="text"><string>AKTİF SİPARİŞ</string></property></widget></item>
+                 <item><widget class="QLabel" name="lblToplamSiparis"><property name="text"><string>0</string></property></widget></item>
+                </layout>
+               </widget>
+              </item>
+              <item>
+               <widget class="QFrame" name="cardUrun">
+                <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+                <layout class="QVBoxLayout" name="layoutCardUrun">
+                 <item><widget class="QLabel" name="lblCardBaslik3"><property name="text"><string>KAYITLI ÜRÜN</string></property></widget></item>
+                 <item><widget class="QLabel" name="lblToplamUrun"><property name="text"><string>0</string></property></widget></item>
+                </layout>
+               </widget>
+              </item>
+              <item>
+               <widget class="QFrame" name="cardKritik">
+                <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+                <layout class="QVBoxLayout" name="layoutCardKritik">
+                 <item><widget class="QLabel" name="lblCardBaslik4"><property name="text"><string>KRİTİK STOK (5 ve altı)</string></property></widget></item>
+                 <item><widget class="QLabel" name="lblKritikStokSayisi"><property name="text"><string>0</string></property></widget></item>
+                </layout>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="grpGrafik">
+              <property name="title"><string>Kategori Bazlı Satış Grafiği</string></property>
+              <layout class="QVBoxLayout" name="layoutGrpGrafik">
+               <item><widget class="QWidget" name="widgetGrafik" native="true"><property name="minimumSize"><size><width>0</width><height>300</height></size></property></widget></item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="pageLog">
+           <layout class="QVBoxLayout" name="layoutPageLog">
+            <property name="spacing"><number>12</number></property>
+            <property name="leftMargin"><number>0</number></property>
+            <property name="topMargin"><number>0</number></property>
+            <property name="rightMargin"><number>0</number></property>
+            <property name="bottomMargin"><number>0</number></property>
+            <item>
+             <layout class="QHBoxLayout" name="layoutLogUst">
+              <item><widget class="QLabel" name="lblLogBaslik"><property name="text"><string>Sistem İşlem Geçmişi</string></property></widget></item>
+              <item><spacer name="spacerLogUst"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+              <item><widget class="QLabel" name="lblLogSayisi"><property name="text"><string>Listelenen kayıt: 0</string></property></widget></item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="grpLogFiltre">
+              <property name="title"><string>Arama ve Filtreleme</string></property>
+              <layout class="QHBoxLayout" name="layoutLogFiltre">
+               <property name="spacing"><number>10</number></property>
+               <item><widget class="QLineEdit" name="txtLogAra"><property name="placeholderText"><string>Kullanıcı adına veya işlem açıklamasına göre ara...</string></property></widget></item>
+               <item><widget class="QLabel" name="lblLogTur"><property name="text"><string>İşlem Türü:</string></property></widget></item>
+               <item><widget class="QComboBox" name="cmbLogTur"><property name="minimumSize"><size><width>150</width><height>0</height></size></property></widget></item>
+               <item><widget class="QPushButton" name="btnLogYenile"><property name="text"><string>Yenile</string></property></widget></item>
+              </layout>
+             </widget>
+            </item>
+            <item><widget class="QTableWidget" name="tblLoglar"/></item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="pageKullanici">
+           <layout class="QVBoxLayout" name="layoutPageKullanici">
+            <property name="spacing"><number>12</number></property>
+            <property name="leftMargin"><number>0</number></property>
+            <property name="topMargin"><number>0</number></property>
+            <property name="rightMargin"><number>0</number></property>
+            <property name="bottomMargin"><number>0</number></property>
+            <item>
+             <widget class="QGroupBox" name="grpKullaniciForm">
+              <property name="title"><string>Yeni Kullanıcı (Yönetici / Çalışan) Ekle</string></property>
+              <layout class="QVBoxLayout" name="layoutKullaniciFormMain">
+               <property name="spacing"><number>10</number></property>
+               <item>
+                <layout class="QGridLayout" name="gridKullaniciForm">
+                 <property name="horizontalSpacing"><number>14</number></property>
+                 <property name="verticalSpacing"><number>10</number></property>
+                 <item row="0" column="0"><widget class="QLabel" name="lblYeniKullaniciAd"><property name="text"><string>Ad Soyad:</string></property></widget></item>
+                 <item row="0" column="1"><widget class="QLineEdit" name="txtYeniKullaniciAd"><property name="placeholderText"><string>Örn: Zeynep Kaya</string></property></widget></item>
+                 <item row="0" column="2"><widget class="QLabel" name="lblYeniKullaniciKadi"><property name="text"><string>Kullanıcı Adı:</string></property></widget></item>
+                 <item row="0" column="3"><widget class="QLineEdit" name="txtYeniKullaniciKadi"><property name="placeholderText"><string>Örn: zeynep</string></property></widget></item>
+                 <item row="1" column="0"><widget class="QLabel" name="lblYeniKullaniciRol"><property name="text"><string>Rol:</string></property></widget></item>
+                 <item row="1" column="1"><widget class="QComboBox" name="cmbYeniKullaniciRol"><property name="minimumSize"><size><width>160</width><height>0</height></size></property></widget></item>
+                 <item row="1" column="2"><widget class="QLabel" name="lblYeniKullaniciSifre"><property name="text"><string>İlk Şifre:</string></property></widget></item>
+                 <item row="1" column="3"><widget class="QLineEdit" name="txtYeniKullaniciSifre"><property name="placeholderText"><string>En az 4 karakter</string></property></widget></item>
+                 <item row="2" column="0"><widget class="QLabel" name="lblYeniKullaniciKurtarma"><property name="text"><string>Kurtarma Kodu:</string></property></widget></item>
+                 <item row="2" column="1" colspan="3"><widget class="QLineEdit" name="txtYeniKullaniciKurtarma"><property name="placeholderText"><string>Şifre sıfırlama için kurtarma kodu (Örn: ZEYNEP-2026)</string></property></widget></item>
+                </layout>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="layoutKullaniciButonlar">
+                 <property name="spacing"><number>8</number></property>
+                 <item><widget class="QPushButton" name="btnKullaniciEkle"><property name="text"><string>Kullanıcı Ekle</string></property></widget></item>
+                 <item><widget class="QPushButton" name="btnKullaniciTemizle"><property name="text"><string>Formu Temizle</string></property></widget></item>
+                 <item><spacer name="spacerKullaniciBtn"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+                 <item><widget class="QPushButton" name="btnKullaniciSil"><property name="text"><string>Seçili Kullanıcıyı Sil</string></property></widget></item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item><widget class="QTableWidget" name="tblKullanicilar"/></item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="pageYetki">
+           <layout class="QVBoxLayout" name="layoutPageYetki">
+            <property name="spacing"><number>14</number></property>
+            <property name="leftMargin"><number>0</number></property>
+            <property name="topMargin"><number>0</number></property>
+            <property name="rightMargin"><number>0</number></property>
+            <property name="bottomMargin"><number>0</number></property>
+            <item>
+             <widget class="QGroupBox" name="grpYetkiSecim">
+              <property name="title"><string>Çalışan Seçimi</string></property>
+              <layout class="QVBoxLayout" name="layoutYetkiSecim">
+               <property name="spacing"><number>8</number></property>
+               <item>
+                <layout class="QHBoxLayout" name="layoutYetkiCombo">
+                 <property name="spacing"><number>12</number></property>
+                 <item><widget class="QLabel" name="lblYetkiCalisan"><property name="text"><string>Yetkilendirilecek Çalışan:</string></property></widget></item>
+                 <item><widget class="QComboBox" name="cmbYetkiKullanici"><property name="minimumSize"><size><width>280</width><height>0</height></size></property></widget></item>
+                 <item><spacer name="spacerYetkiCombo"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+                </layout>
+               </item>
+               <item><widget class="QLabel" name="lblYetkiBilgi"><property name="text"><string>Yönetici hesapları her zaman tam yetkiye sahiptir. Aşağıdan bir çalışan seçip izinlerini düzenleyebilirsiniz.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="grpYetkiKutular">
+              <property name="title"><string>İşlem ve Ekran Yetkileri</string></property>
+              <layout class="QGridLayout" name="gridYetkiKutular">
+               <property name="horizontalSpacing"><number>24</number></property>
+               <property name="verticalSpacing"><number>14</number></property>
+               <item row="0" column="0"><widget class="QCheckBox" name="chkYetkiUrunDuzenle"><property name="text"><string>Ürün Ekleme ve Güncelleme</string></property></widget></item>
+               <item row="0" column="1"><widget class="QCheckBox" name="chkYetkiUrunSil"><property name="text"><string>Ürün Silme</string></property></widget></item>
+               <item row="1" column="0"><widget class="QCheckBox" name="chkYetkiMusteriDuzenle"><property name="text"><string>Müşteri Ekleme ve Güncelleme</string></property></widget></item>
+               <item row="1" column="1"><widget class="QCheckBox" name="chkYetkiMusteriSil"><property name="text"><string>Müşteri Silme</string></property></widget></item>
+               <item row="2" column="0"><widget class="QCheckBox" name="chkYetkiSiparisIslem"><property name="text"><string>Sipariş Oluşturma ve Durum Güncelleme</string></property></widget></item>
+               <item row="2" column="1"><widget class="QCheckBox" name="chkYetkiSiparisSil"><property name="text"><string>Sipariş Silme</string></property></widget></item>
+               <item row="3" column="0"><widget class="QCheckBox" name="chkYetkiFisExport"><property name="text"><string>Kargo Fişi Dışa Aktarma (PDF/TXT)</string></property></widget></item>
+               <item row="3" column="1"><widget class="QCheckBox" name="chkYetkiRapor"><property name="text"><string>Raporlar ve Analiz Ekranını Görme</string></property></widget></item>
+               <item row="4" column="0"><widget class="QCheckBox" name="chkYetkiLog"><property name="text"><string>İşlem Geçmişini (Log) Görme</string></property></widget></item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="layoutYetkiButonlar">
+              <property name="spacing"><number>10</number></property>
+              <item><widget class="QPushButton" name="btnYetkiVarsayilan"><property name="text"><string>Varsayılana Sıfırla</string></property></widget></item>
+              <item><spacer name="spacerYetkiBtn"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+              <item><widget class="QPushButton" name="btnYetkiKaydet"><property name="text"><string>Yetkileri Kaydet</string></property></widget></item>
+             </layout>
+            </item>
+            <item><spacer name="spacerPageYetki"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
       </widget>
      </widget>
     </item>
    </layout>
-  </widget>
-  <widget class="QMenuBar" name="menubar">
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>980</width>
-     <height>26</height>
-    </rect>
-   </property>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>

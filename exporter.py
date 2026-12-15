@@ -7,8 +7,6 @@ from reportlab.pdfgen import canvas
 
 
 class FisExporter:
-    """Sipariş kargoya verildiğinde veya istendiğinde PDF ve TXT fiş oluşturur."""
-
     def __init__(self, export_dir="exports"):
         self.export_dir = export_dir
         os.makedirs(self.export_dir, exist_ok=True)
@@ -37,28 +35,30 @@ class FisExporter:
         return pdf_yol, txt_yol
 
     def _txt_olustur(self, dosya_yolu, siparis_no, siparis_doc, musteri_doc):
+        genel_durum = siparis_doc.get("durum", "-")
         satirlar = [
-            "==========================================",
-            "         E-TİCARET KARGO / SİPARİŞ FİŞİ   ",
-            "==========================================",
-            f"Sipariş No : #{siparis_no}",
-            f"Tarih      : {siparis_doc.get('tarih', '-')}",
-            f"Durum      : {siparis_doc.get('durum', '-')}",
-            f"Müşteri    : {siparis_doc.get('musteri_ad', '-')}",
+            "======================================================",
+            "             E-TİCARET KARGO / SİPARİŞ FİŞİ           ",
+            "======================================================",
+            f"Sipariş No  : #{siparis_no}",
+            f"Tarih       : {siparis_doc.get('tarih', '-')}",
+            f"Genel Durum : {genel_durum}",
+            f"Müşteri     : {siparis_doc.get('musteri_ad', '-')}",
         ]
         if musteri_doc:
-            satirlar.append(f"Telefon    : {musteri_doc.get('telefon', '-')}")
-            satirlar.append(f"Adres      : {musteri_doc.get('adres', '-')} / {musteri_doc.get('sehir', '-')}")
+            satirlar.append(f"Telefon     : {musteri_doc.get('telefon', '-')}")
+            satirlar.append(f"Adres       : {musteri_doc.get('adres', '-')} / {musteri_doc.get('sehir', '-')}")
 
-        satirlar.append("------------------------------------------")
+        satirlar.append("------------------------------------------------------")
         satirlar.append("ÜRÜNLER:")
         for item in siparis_doc.get("urunler", []):
+            kalem_durum = item.get("durum", genel_durum)
             satirlar.append(
-                f"- {item['ad']} x {item['adet']} adet | Birim: {item['birim_fiyat']:.2f} TL | Toplam: {item['ara_toplam']:.2f} TL"
+                f"- {item['ad']} x {item['adet']} adet | {item['ara_toplam']:.2f} TL | Durum: [{kalem_durum}]"
             )
-        satirlar.append("------------------------------------------")
-        satirlar.append(f"GENEL TOPLAM: {siparis_doc.get('toplam_tutar', 0):.2f} TL")
-        satirlar.append("==========================================")
+        satirlar.append("------------------------------------------------------")
+        satirlar.append(f"AKTİF GENEL TOPLAM: {siparis_doc.get('toplam_tutar', 0):.2f} TL")
+        satirlar.append("======================================================")
 
         with open(dosya_yolu, "w", encoding="utf-8") as f:
             f.write("\n".join(satirlar))
@@ -67,6 +67,7 @@ class FisExporter:
         c = canvas.Canvas(dosya_yolu, pagesize=A4)
         _, yukseklik = A4
         y = yukseklik - 60
+        genel_durum = siparis_doc.get("durum", "-")
 
         c.setFont(self.font_name, 16)
         c.drawString(50, y, "E-TİCARET KARGO VE SİPARİŞ FİŞİ")
@@ -76,7 +77,7 @@ class FisExporter:
         bilgiler = [
             f"Sipariş No: #{siparis_no}",
             f"Sipariş Tarihi: {siparis_doc.get('tarih', '-')}",
-            f"Sipariş Durumu: {siparis_doc.get('durum', '-')}",
+            f"Genel Sipariş Durumu: {genel_durum}",
             f"Müşteri: {siparis_doc.get('musteri_ad', '-')}",
         ]
         if musteri_doc:
@@ -88,30 +89,33 @@ class FisExporter:
             y -= 20
 
         y -= 10
-        c.line(50, y, 540, y)
-        y -= 25
+        c.line(50, y, 545, y)
+        y -= 22
 
-        c.setFont(self.font_name, 12)
+        c.setFont(self.font_name, 11)
         c.drawString(50, y, "Ürün Adı")
-        c.drawString(270, y, "Adet")
-        c.drawString(340, y, "Birim Fiyat")
-        c.drawString(450, y, "Ara Toplam")
-        y -= 15
-        c.line(50, y, 540, y)
+        c.drawString(230, y, "Adet")
+        c.drawString(280, y, "Birim Fiyat")
+        c.drawString(365, y, "Tutar")
+        c.drawString(440, y, "Ürün Durumu")
+        y -= 12
+        c.line(50, y, 545, y)
         y -= 20
 
         c.setFont(self.font_name, 10)
         for item in siparis_doc.get("urunler", []):
-            c.drawString(50, y, str(item["ad"])[:35])
-            c.drawString(275, y, str(item["adet"]))
-            c.drawString(340, y, f"{item['birim_fiyat']:.2f} TL")
-            c.drawString(450, y, f"{item['ara_toplam']:.2f} TL")
+            kalem_durum = item.get("durum", genel_durum)
+            c.drawString(50, y, str(item["ad"])[:28])
+            c.drawString(235, y, str(item["adet"]))
+            c.drawString(280, y, f"{item['birim_fiyat']:.2f} TL")
+            c.drawString(365, y, f"{item['ara_toplam']:.2f} TL")
+            c.drawString(440, y, kalem_durum)
             y -= 18
 
         y -= 10
-        c.line(50, y, 540, y)
+        c.line(50, y, 545, y)
         y -= 25
-        c.setFont(self.font_name, 13)
-        c.drawString(340, y, f"GENEL TOPLAM: {siparis_doc.get('toplam_tutar', 0):.2f} TL")
+        c.setFont(self.font_name, 12)
+        c.drawString(310, y, f"AKTİF GENEL TOPLAM: {siparis_doc.get('toplam_tutar', 0):.2f} TL")
 
         c.save()

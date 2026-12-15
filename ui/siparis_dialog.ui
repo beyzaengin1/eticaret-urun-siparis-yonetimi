@@ -1,155 +1,137 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>Dialog</class>
- <widget class="QDialog" name="Dialog">
+ <class>SiparisDialog</class>
+ <widget class="QDialog" name="SiparisDialog">
   <property name="geometry">
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>550</width>
-    <height>450</height>
+    <width>660</width>
+    <height>500</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>Yeni Sipariş Oluştur</string>
   </property>
-  <widget class="QComboBox" name="cmbDialogMusteri">
-   <property name="geometry">
-    <rect>
-     <x>90</x>
-     <y>40</y>
-     <width>73</width>
-     <height>22</height>
-    </rect>
+  <layout class="QVBoxLayout" name="layoutDialogMain">
+   <property name="spacing">
+    <number>12</number>
    </property>
-  </widget>
-  <widget class="QLabel" name="label">
-   <property name="geometry">
-    <rect>
-     <x>40</x>
-     <y>40</y>
-     <width>71</width>
-     <height>16</height>
-    </rect>
+   <property name="leftMargin">
+    <number>16</number>
    </property>
-   <property name="text">
-    <string>Müşteri:</string>
+   <property name="topMargin">
+    <number>16</number>
    </property>
-  </widget>
-  <widget class="QComboBox" name="cmbDialogUrun">
-   <property name="geometry">
-    <rect>
-     <x>90</x>
-     <y>70</y>
-     <width>73</width>
-     <height>22</height>
-    </rect>
+   <property name="rightMargin">
+    <number>16</number>
    </property>
-  </widget>
-  <widget class="QLabel" name="label_2">
-   <property name="geometry">
-    <rect>
-     <x>40</x>
-     <y>80</y>
-     <width>55</width>
-     <height>16</height>
-    </rect>
+   <property name="bottomMargin">
+    <number>16</number>
    </property>
-   <property name="text">
-    <string>Ürün:</string>
-   </property>
-  </widget>
-  <widget class="QSpinBox" name="spnDialogAdet">
-   <property name="geometry">
-    <rect>
-     <x>90</x>
-     <y>120</y>
-     <width>42</width>
-     <height>22</height>
-    </rect>
-   </property>
-   <property name="minimum">
-    <number>1</number>
-   </property>
-   <property name="maximum">
-    <number>999</number>
-   </property>
-  </widget>
-  <widget class="QLabel" name="label_3">
-   <property name="geometry">
-    <rect>
-     <x>40</x>
-     <y>120</y>
-     <width>55</width>
-     <height>16</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Adet:</string>
-   </property>
-  </widget>
-  <widget class="QPushButton" name="btnDialogSepeteEkle">
-   <property name="geometry">
-    <rect>
-     <x>300</x>
-     <y>80</y>
-     <width>93</width>
-     <height>28</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Sepete Ekle</string>
-   </property>
-  </widget>
-  <widget class="QTableWidget" name="tblDialogSepet">
-   <property name="geometry">
-    <rect>
-     <x>40</x>
-     <y>160</y>
-     <width>471</width>
-     <height>192</height>
-    </rect>
-   </property>
-  </widget>
-  <widget class="QLabel" name="lblDialogToplam">
-   <property name="geometry">
-    <rect>
-     <x>20</x>
-     <y>370</y>
-     <width>131</width>
-     <height>16</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Toplam Tutar: 0.00 TL</string>
-   </property>
-  </widget>
-  <widget class="QPushButton" name="btnDialogKaydet">
-   <property name="geometry">
-    <rect>
-     <x>140</x>
-     <y>400</y>
-     <width>93</width>
-     <height>28</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Siparişi Onayla</string>
-   </property>
-  </widget>
-  <widget class="QPushButton" name="btnDialogIptal">
-   <property name="geometry">
-    <rect>
-     <x>300</x>
-     <y>400</y>
-     <width>93</width>
-     <height>28</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>İptal</string>
-   </property>
-  </widget>
+   <item>
+    <widget class="QGroupBox" name="grpDialogSecim">
+     <property name="title">
+      <string>Müşteri ve Ürün Seçimi</string>
+     </property>
+     <layout class="QGridLayout" name="gridDialog">
+      <property name="horizontalSpacing">
+       <number>12</number>
+      </property>
+      <property name="verticalSpacing">
+       <number>10</number>
+      </property>
+      <item row="0" column="0">
+       <widget class="QLabel" name="lblDialogMusteri">
+        <property name="text">
+         <string>Müşteri:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1" colspan="3">
+       <widget class="QComboBox" name="cmbDialogMusteri"/>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="lblDialogUrun">
+        <property name="text">
+         <string>Ürün:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QComboBox" name="cmbDialogUrun"/>
+      </item>
+      <item row="1" column="2">
+       <widget class="QSpinBox" name="spnDialogAdet">
+        <property name="minimumSize">
+         <size>
+          <width>80</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="minimum">
+         <number>1</number>
+        </property>
+        <property name="maximum">
+         <number>999</number>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="3">
+       <widget class="QPushButton" name="btnDialogSepeteEkle">
+        <property name="text">
+         <string>Sepete Ekle</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QTableWidget" name="tblDialogSepet"/>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="layoutDialogAlt">
+     <property name="spacing">
+      <number>10</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="lblDialogToplam">
+       <property name="text">
+        <string>Toplam Tutar: 0.00 TL</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="spacerDialogAlt">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnDialogIptal">
+       <property name="text">
+        <string>İptal</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnDialogKaydet">
+       <property name="text">
+        <string>Siparişi Onayla</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
  </widget>
  <resources/>
  <connections/>
